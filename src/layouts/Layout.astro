@@ -77,3 +77,22 @@ const {
 		font-family: 'DM Sans Variable', sans-serif;
 	}
 </style>
+
+
+
+<script is:inline>
+      document.addEventListener("DOMContentLoaded", () => {
+
+        // Escuta todos os botões de contato
+        document.addEventListener("click", function (e) {
+          const button = e.target.closest(".js-contact-button");
+
+          if (button) {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: "contato",
+            });
+          }
+        });
+      });
+    </script>

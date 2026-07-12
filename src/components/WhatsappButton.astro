@@ -9,13 +9,19 @@ const whatsappLink = contactData.find((contact) => contact.name === "whatsapp")?
 const whatsappMessage = encodeURIComponent(message);
 ---
 
-<Link type="button" href={`${whatsappLink}?text=${whatsappMessage}`} target="_blank" classes={`${classes || ""} btn-whatsapp`}  {...rest }>
-    <Icon name="tabler:brand-whatsapp" width={20} height={20} class="mr-1" />
-    <slot />
+<Link
+  type="button"
+  href={`${whatsappLink}?text=${whatsappMessage}`}
+  target="_blank"
+  classes={["js-contact-button", "btn-whatsapp", classes]}
+  {...rest}
+>
+  <Icon name="tabler:brand-whatsapp" width={20} height={20} class="mr-1" />
+  <slot />
 </Link>
 
 <style>
-    svg {
-        margin-top: -2px;
-    }
+svg {
+  margin-top: -2px;
+}
 </style>
