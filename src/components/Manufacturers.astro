@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import logoValmet from "/src/assets/logo-valmet.png";
+import logoSmc from "/src/assets/logo-smc.png";
+import logoMetso from "/src/assets/logo-metso.png";
+
+const logos = [
+    {
+        src: logoValmet,
+        alt: 'Valmet',
+    },
+    {
+        src: logoSmc,
+        alt: 'SMC',
+    },
+    {
+        src: logoMetso,
+        alt: 'Metso',
+    }
+]
+---
+
+<div class="w-full border-t border-[#f5f5f5] py-12">
+    <div class="mx-auto max-w-[1140px] px-3">
+        <div class="flex flex-col items-center justify-center gap-10 text-center md:flex-row">
+        { logos.map((logo) => (
+                <Image src={logo.src} alt={logo.alt} class="mb-6 h-auto max-w-[180px] md:mb-0" />
+            ))
+        }
+        </div>
+    </div>
+</div>

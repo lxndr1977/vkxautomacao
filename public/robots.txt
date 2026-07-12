@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vkxautomacao.com.br/sitemap-index.xml

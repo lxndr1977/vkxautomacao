@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Manufacturers from "../components/Manufacturers.astro";
+import Features from "../components/Features.astro";
+import Benefits from "../components/Benefits.astro";
+import WhatsappButton from "../components/WhatsappButton.astro";
+
+import { Image } from "astro:assets";
+
+import imgProduct from "/src/assets/neles-nd-9000.png";
+import imgProduct2 from "/src/assets/neles-nd-9000-v2.png";
+import imgBackground from "/src/assets/hero-background-neles-nd-9000.jpg";
+
+const description = "Controlador de válvula inteligente Neles™ ND9000 para otimização de desempenho e manutenção proativa em válvulas de controle.";
+---
+
+<Layout title="Neles | VKX Automação Industrial" description={description} canonical="/neles-nd-9000">
+	<main>
+		<section class="relative w-full overflow-hidden py-12 text-white">
+			<Image src={imgBackground} alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+			<div class="mx-auto max-w-[1140px] px-3">
+				<div class="grid items-center justify-center gap-12 lg:grid-cols-2 lg:justify-between">
+					<div class="mx-auto w-9/12 lg:w-full">
+						<Image src={imgProduct} width="900" height="900" class="h-auto max-w-full" alt="Controlador de válvula inteligente Neles™ ND9000"/>
+					</div>
+					<div>
+						<h1 class="mb-3 text-4xl font-bold">Controlador de válvula inteligente Neles™ ND9000</h1>
+						<p class="mb-12">ND9000 foi desenvolvido para funcionar com todos os atuadores de válvulas de controle em diversos setores industriais. Este posicionador inteligente e confiável, projetado para o futuro, oferece suporte vitalício. Seus recursos de design avançado e diagnósticos exclusivos proporcionam uma base sólida para otimização de desempenho e manutenção proativa.</p>
+						<WhatsappButton size="md" message="Olá, gostaria de saber mais sobre o Controlador de válvula inteligente Neles™ ND9000.">Solicite uma cotação</WhatsappButton>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="w-full py-12">
+			<div class="mx-auto max-w-[1140px] px-3">
+				<div class="grid items-center justify-center gap-12 lg:grid-cols-2 lg:justify-between">
+					<div class="mx-auto w-9/12 lg:order-2 lg:w-full">
+						<Image src={imgProduct2} width="900" height="900" class="h-auto max-w-full" alt="Controlador de válvula inteligente Neles™ ND9000" />
+					</div>
+					<div>
+						<h2 class="mb-3 text-4xl font-bold">Neles™ ND9000: confiabilidade e versatilidade para diversas aplicações industriais</h2>
+						<p class="mb-12">Conheça as principais vantagens do Neles ND9000, um posicionador inteligente que garante desempenho excepcional em uma ampla gama de atuadores de válvula de controle. Saiba por que ele se destaca na otimização de desempenho e manutenção proativa em múltiplos setores industriais.</p>
+						<WhatsappButton size="md" message="Olá, gostaria de saber mais sobre o Controlador de válvula inteligente Neles™ ND9000.">Solicite uma cotação</WhatsappButton>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<Benefits />
+		<Features />
+		<Manufacturers />
+	</main>
+</Layout>

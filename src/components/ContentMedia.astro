@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+const { 
+    classes,
+    imgSrc, 
+    reverseImg = false, 
+    reverseImgMobile = false 
+  } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif}');
+if (!images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`);
+---
+
+<div class="mx-auto max-w-[1140px] px-3">
+  <div class="grid gap-16 lg:grid-cols-2">
+    <div class="mb-12 md:mb-0" >
+      <Image  src={images[imgSrc]()} width="900" height="900" class="h-auto max-w-full" alt="" />
+    </div>
+    <div>
+      <slot />
+    </div>
+  </div>
+</div>
+
+
+<style>
+  p, div  {
+    line-height: 1.8;
+  }
+</style>

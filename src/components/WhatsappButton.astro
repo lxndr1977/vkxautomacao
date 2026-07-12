@@ -1,0 +1,21 @@
+---
+import contactData from "../data/contact.js";  
+import Link from "./Link.astro";
+import { Icon } from "astro-icon/components";
+
+const { classes, message = "Olá, gostaria de saber mais sobre os produtos da VKX Automação Industrial.", ...rest } = Astro.props;
+
+const whatsappLink = contactData.find((contact) => contact.name === "whatsapp")?.url || "https://wa.me/5554999586494";
+const whatsappMessage = encodeURIComponent(message);
+---
+
+<Link type="button" href={`${whatsappLink}?text=${whatsappMessage}`} target="_blank" classes={`${classes || ""} btn-whatsapp`}  {...rest }>
+    <Icon name="tabler:brand-whatsapp" width={20} height={20} class="mr-1" />
+    <slot />
+</Link>
+
+<style>
+    svg {
+        margin-top: -2px;
+    }
+</style>

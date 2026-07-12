@@ -1,0 +1,10 @@
+---
+const { title, subtitle } = Astro.props;
+---
+
+<section class="bg-secondary py-14 text-white">
+    <div class="mx-auto flex max-w-[1140px] flex-col items-center justify-center gap-4 px-3 text-center">
+        <h1 class="text-3xl font-medium tracking-tight md:text-4xl">{title}</h1>
+        {subtitle && <p class="text-xl">{subtitle}</p>}
+    </div>
+</section>

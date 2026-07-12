@@ -1,0 +1,56 @@
+---
+import WhatsappButton from '../components/WhatsappButton.astro';
+
+const benefits = [
+    {
+        title: 'Precisão e confiabilidade',
+        description: 'O sistema assegura precisão e confiabilidade em operações críticas de válvulas rotativas e lineares, garantindo segurança total.',
+    },
+    {
+        title: 'Diagnósticos avançados',
+        description: 'Aprimora a interpretação de dados de desempenho para implementação eficaz de manutenção preditiva, garantindo eficiência operacional.',
+    },
+    {
+        title: 'Fácil instalação e configuração',
+        description: 'Adapta-se facilmente a diversos ambientes industriais, oferecendo configuração local e remota para maior versatilidade operacional.',
+    },
+    {
+        title: 'Certificação e autodiagnóstico',
+        description: 'A Certificação SIL 2 e o autodiagnóstico garantem operações seguras, em conformidade com os mais altos padrões de segurança funcional.',
+    },
+    {
+        title: 'Compatibilidade com Redes Modernas',
+        description: 'Integra-se facilmente com redes como HART, PROFIBUS-PA e FOUNDATION Fieldbus, com suporte a sistemas de controle avançados.'
+    },
+    {
+        title: 'Eficiência Energética',
+        description: 'Baixo consumo de energia e recursos de calibração em tempo real com hot swap maximizam a eficiência operacional e reduzem os custos.'
+    } 
+];
+---
+
+<div class="w-full bg-light py-24">
+    <div class="mx-auto max-w-[1140px] px-3">
+        <h2 class="mb-12 text-left text-4xl font-bold md:text-center">Vantagens do Neles™ ND9000</h2>
+        <div class="mb-12 grid gap-6 lg:grid-cols-3">
+
+            {benefits.map((benefit) => (
+                <div>
+                    <h3 class="mb-3 text-xl font-bold text-primary">{benefit.title}</h3>
+                    <p>{benefit.description}</p>
+                </div>
+            ))}
+ 
+        </div>
+        <div class="flex justify-center">
+            <WhatsappButton size="md">Solicite uma cotação</WhatsappButton>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    p, div  {
+      line-height: 1.8;
+    }
+  </style>

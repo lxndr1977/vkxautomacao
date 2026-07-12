@@ -1,0 +1,47 @@
+---
+import  ContentMedia  from '../components/ContentMedia.astro';
+import { Icon } from "astro-icon/components";
+import WhatsappButton from '../components/WhatsappButton.astro';
+import img from "/src/assets/neles-nd-9000-v3.png";
+import { Image } from 'astro:assets';
+
+
+
+const features = [ 
+    'Desempenho de controle de referência em válvulas rotativas e lineares.',
+    'Diagnósticos superiores e recursos de armazenamento de dados',  
+    'Configuração local e remota',
+    'Interpretação fácil dos dados de diagnóstico',
+    'Programa de montagem eficiente para todos os tipos de atuadores',
+    'Baixo consumo de energia',
+    'Disponível para redes HART, PROFIBUS-PA e FOUNDATION Fieldbus',
+    'Design confiável e robusto',
+    'Autodiagnóstico do dispositivo',
+    'Dispositivo aprovado SIL 2',
+    'On-line, diagnósticos de desempenho e comunicação',
+    'Suporte a hot swap: possibilidade de instalação também em válvulas que estão em processo com recurso de calibração de 1 ponto',
+];
+---
+
+<div class="w-full py-24">
+    <div class="mx-auto max-w-[1140px] px-3">
+        <div class="grid items-center justify-center gap-12 lg:grid-cols-2 lg:justify-between">
+            <div class="mx-auto w-9/12 lg:w-full">
+                <Image src={img} width="900" height="900" class="h-auto max-w-full" alt="" />
+            </div>
+            <div>
+                <h2 class="mb-3 text-3xl font-bold">Características do Neles™ ND9000</h2>
+                <ul class="mb-12 list-none">
+                    {features.map((feature) => (
+                        <li class="flex py-2">
+                            <span><Icon name="tabler:square-rounded-check" width={18} height={18} class="mr-2 text-primary" /></span>
+                            <span>{feature}</span>
+                        </li>
+                    ))}
+        
+                </ul>	
+                <WhatsappButton size="md">Solicite uma cotação</WhatsappButton>
+            </div>
+        </div>
+    </div>
+</div>

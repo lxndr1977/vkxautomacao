@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import About from "../components/About.astro";
+import HomeProductSection from "../components/HomeProductSection.astro";
+import WhatsappButton from "../components/WhatsappButton.astro";
+
+import heroImage from "/src/assets/home/img-hero-home-3.png";
+import heroBackground from "/src/assets/home/home-bg.webp";
+import smcImage from "/src/assets/home/home-produtos-smc.png";
+import contrinexImage from "/src/assets/home/home-produtos-contrinex.png";
+import gefranImage from "/src/assets/home/home-produtos-gefran.png";
+import mgaImage from "/src/assets/home/home-produtos-mga.png";
+
+const description = "A VKX Automação Industrial oferece uma ampla gama de produtos e soluções de alta qualidade que atendem às necessidades específicas de cada segmento industrial.";
+---
+
+<Layout title="Excelência no mercado de automação industrial | VKX Automação Industrial" description={description} canonical="/">
+    <main>
+        <section class="relative overflow-hidden py-12 md:py-16 lg:py-20 text-white">
+            <Image src={heroBackground} alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+            <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+                <div class="grid items-center gap-12 md:grid-cols-2 lg:gap-6">
+                    <div class="mx-auto max-w-xl md:order-2">
+                        <Image src={heroImage} alt="Produtos para automação industrial" class="h-auto max-w-full" />
+                    </div>
+                    <div class="leading-loose md:order-1">
+                        <h1 class="mb-3 text-4xl font-medium tracking-tight lg:text-6xl ">Excelência no mercado de automação industrial</h1>
+                        <p class="mb-10 text-xl">{description}</p>
+                        <WhatsappButton size="lg">Falar com vendedor</WhatsappButton>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 md:py-16 lg:py-20 text-center">
+            <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+                <div class="mx-auto max-w-2xl">
+                    <h2 class="mb-3 text-4xl font-medium tracking-tight lg:text-5xl text-balance">Catálogo de Produtos</h2>
+                    <p class="text-lg lg:text-xl">Representamos as maiores fábricas de automação do Brasil, oferecendo um vasto catálogo de produtos para diversos segmentos da indústria, sempre focados em eficiência e inovação.</p>
+                </div>
+            </div>
+        </section>
+
+        <HomeProductSection
+            title="SMC"
+            description="Inovação e eficiência para otimizar processos industriais com uma ampla linha de produtos pneumáticos de alta qualidade."
+            href="/smc"
+            image={smcImage}
+            gradient="to"
+        />
+
+        <HomeProductSection
+            title="Contrinex"
+            description="Tecnologia avançada em sensores e sistemas RFID para máxima precisão e desempenho em ambientes industriais exigentes."
+            href="/contrinex"
+            image={contrinexImage}
+            reverse
+            gradient="from"
+        />
+
+        <HomeProductSection
+            title="Gefran"
+            description="Equipamentos de alta precisão para controle e automação industrial, com tecnologia de ponta em sensores, drives e controladores."
+            href="/gefran"
+            image={gefranImage}
+            gradient="to"
+        />
+
+        <HomeProductSection
+            title="MGA"
+            description="Especialista em válvulas de alta qualidade para diversos setores industriais, com modelos que garantem segurança e eficiência operacional."
+            href="/mga"
+            image={mgaImage}
+            reverse
+            gradient="from"
+        />
+
+        <About />
+    </main>
+</Layout>

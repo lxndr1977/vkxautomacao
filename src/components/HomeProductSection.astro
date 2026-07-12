@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import Link from "./Link.astro";
+
+const { title, description, href, image, reverse = false, gradient = "to" } = Astro.props;
+---
+
+<section class:list={[
+    "py-6 md:py-8",
+    gradient === "to" ? "bg-gradient-to-t from-[#e7edf2] to-white" : "bg-gradient-to-b from-[#e7edf2] to-white",
+]}>
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+        <div class="grid items-center gap-12 md:grid-cols-2 lg:gap-24">
+            <div class:list={["mx-auto max-w-xl", reverse ? "md:order-2" : "md:order-1"]}>
+                <Image src={image} alt={title} class="h-auto max-w-full" />
+            </div>
+            <div class:list={["leading-loose", reverse ? "md:order-1" : "md:order-2"]}>
+                <h2 class="mb-3 text-4xl lg:text-5xl font-medium tracking-tight">{title}</h2>
+                <p class="mb-6 lg:text-lg">{description}</p>
+                <Link type="button" href={href}>Confira os principais produtos</Link>
+            </div>
+        </div>
+    </div>
+</section>

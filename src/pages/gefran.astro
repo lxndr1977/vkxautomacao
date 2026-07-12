@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import BrandPage from "../components/BrandPage.astro";
+import brandPages from "../data/brandPages.js";
+
+const page = brandPages.gefran;
+---
+
+<Layout title="Gefran | VKX Automação Industrial" description={page.description} canonical="/gefran">
+    <main>
+        <PageHero title={page.title} subtitle={page.subtitle} />
+        <BrandPage page={page} brandSlug="gefran" />
+    </main>
+</Layout>

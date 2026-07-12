@@ -1,0 +1,28 @@
+---
+const {
+    type = "link",
+    size = "md",
+    href,
+    classes,
+    ...rest
+} = Astro.props;
+--- 
+
+<a href={href} 
+    class:list={[
+        type == "button" ? "inline-flex w-full items-center justify-center rounded px-4 text-white transition md:w-auto" : "inline-flex items-center text-primary",
+        type == "button" ? "bg-primary hover:bg-[#cf6819]" : "",
+        type == "button" && size == "lg" ? "min-h-12 py-3 px-6 text-lg" : "",
+        type == "button" && size != "lg" ? "min-h-10 py-2 px-4" : "",
+        classes
+    ]} 
+    {...rest}
+>
+    <slot />
+</a>
+
+<style>
+    a {
+        font-weight: 600;
+    }
+</style>

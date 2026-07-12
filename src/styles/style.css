@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #e57a26;
+  --color-secondary: #0a4a7e;
+  --color-light: #f2f2f2;
+  --font-sans: "DM Sans Variable", sans-serif;
+}
+
+body {
+  font-family: "DM Sans Variable", sans-serif;
+}
+
+.btn-whatsapp {
+  background-color: #4dc247;
+  color: #fff;
+}
+
+.btn-whatsapp:hover {
+  background-color: #49b644 !important;
+}
+
+.btn-whatsapp-fixed {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  padding: 0 0px 0px 3px !important;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  height: 48px;
+  width: 48px !important;
+  border-radius: 100%;
+}
+
+.btn-whatsapp-fixed svg {
+  height: 28px;
+  width: 28px;
+}

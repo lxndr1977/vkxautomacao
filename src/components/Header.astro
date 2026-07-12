@@ -1,0 +1,210 @@
+---
+import businessData from "../data/business.js";  
+import WhatsappButton from "../components/WhatsappButton.astro";
+import navigationItems from "../data/navigation.js";
+
+import logo from '/src/assets/logo-vkx-automacao-industrial.png';
+import { Image } from 'astro:assets';
+import { Icon } from "astro-icon/components";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${basePath}${path}`;
+const menuItems = navigationItems.map((item) => ({ ...item, href: withBase(item.href) }));
+---
+<header class="w-full site-header">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8 py-3">
+        <div class="header-content">
+            <button class="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+                <Icon name="tabler:menu-2" width={28} height={28} />
+            </button>
+
+            <a href={withBase("/")} class="header-logo-link" aria-label={businessData.name}>
+                <Image src={logo} alt={businessData.name} class="h-auto max-w-full header-logo" />
+            </a>
+
+            <nav class="desktop-nav" aria-label="Menu principal">
+                {menuItems.map((item) => (
+                    <a href={item.href}>{item.label}</a>
+                ))}
+            </nav>
+
+            <WhatsappButton size="md" classes="header-whatsapp">Falar com vendedor</WhatsappButton>
+        </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+        <div class="mobile-menu-header">
+            <Image src={logo} alt={businessData.name} class="h-auto max-w-full header-logo" />
+            <button class="mobile-menu-close" type="button" aria-label="Fechar menu" data-menu-close>
+                <Icon name="tabler:x" width={30} height={30} />
+            </button>
+        </div>
+
+        <nav class="mobile-nav" aria-label="Menu principal mobile">
+            {menuItems.map((item) => (
+                <a href={item.href} data-menu-link>{item.label}</a>
+            ))}
+        </nav>
+
+        <WhatsappButton size="md" classes="mobile-whatsapp">Falar com vendedor</WhatsappButton>
+    </div>
+</header>
+
+<script>
+    const openButton = document.querySelector("[data-menu-open]");
+    const closeButton = document.querySelector("[data-menu-close]");
+    const mobileMenu = document.querySelector("#mobile-menu");
+    const menuLinks = document.querySelectorAll("[data-menu-link]");
+
+    const setMenuState = (isOpen) => {
+        if (!(openButton instanceof HTMLButtonElement) || !(mobileMenu instanceof HTMLElement)) {
+            return;
+        }
+
+        mobileMenu.hidden = !isOpen;
+        openButton.setAttribute("aria-expanded", String(isOpen));
+        document.body.classList.toggle("mobile-menu-open", isOpen);
+    };
+
+    openButton?.addEventListener("click", () => setMenuState(true));
+    closeButton?.addEventListener("click", () => setMenuState(false));
+    menuLinks.forEach((link) => link.addEventListener("click", () => setMenuState(false)));
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            setMenuState(false);
+        }
+    });
+</script>
+
+<style>
+    .site-header {
+        background-color: #fff;
+    }
+
+    .header-content {
+        display: grid;
+        grid-template-columns: 44px 1fr 44px;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .header-logo-link {
+        justify-self: center;
+        line-height: 0;
+    }
+
+    .header-logo {
+        max-width: 120px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .desktop-nav a,
+    .mobile-nav a {
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .desktop-nav a:hover,
+    .mobile-nav a:hover {
+        color: #e57a26;
+    }
+
+    .mobile-menu-toggle,
+    .mobile-menu-close {
+        align-items: center;
+        background: transparent;
+        border: 0;
+        color: #0a4a7e;
+        display: inline-flex;
+        height: 44px;
+        justify-content: center;
+        padding: 0;
+        width: 44px;
+    }
+
+    .mobile-menu {
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        inset: 0;
+        min-height: 100vh;
+        padding: 1rem 1.25rem 2rem;
+        position: fixed;
+        z-index: 1050;
+    }
+
+    .mobile-menu[hidden] {
+        display: none;
+    }
+
+    .mobile-menu-header {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .mobile-nav {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 1.25rem;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .mobile-nav a {
+        font-size: clamp(1.35rem, 6vw, 2rem);
+    }
+
+    :global(.header-whatsapp) {
+        display: none !important;
+    }
+
+    :global(.mobile-whatsapp) {
+        width: 100%;
+    }
+
+    :global(body.mobile-menu-open) {
+        overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+        .header-logo {
+            max-width: 150px;
+        }
+    }
+
+    @media (min-width: 992px) {
+        .header-content {
+            grid-template-columns: auto 1fr auto;
+        }
+
+        .header-logo-link {
+            justify-self: start;
+        }
+
+        .desktop-nav {
+            align-items: center;
+            display: flex;
+            gap: clamp(0.75rem, 1.5vw, 1.5rem);
+            justify-content: center;
+        }
+
+        .desktop-nav a {
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+        }
+
+        :global(.header-whatsapp) {
+            display: inline-flex !important;
+        }
+    }
+</style>

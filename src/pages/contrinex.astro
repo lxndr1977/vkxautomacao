@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import BrandPage from "../components/BrandPage.astro";
+import brandPages from "../data/brandPages.js";
+
+const page = brandPages.contrinex;
+---
+
+<Layout title="Contrinex | VKX Automação Industrial" description={page.description} canonical="/contrinex">
+    <main>
+        <PageHero title={page.title} subtitle={page.subtitle} />
+        <BrandPage page={page} brandSlug="contrinex" />
+    </main>
+</Layout>

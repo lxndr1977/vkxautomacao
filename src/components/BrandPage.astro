@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import { getCategoryPath } from "../data/brandPages.js";
+
+import logoSmc from "/src/assets/logo-smc.png";
+import logoContrinex from "/src/assets/brand-pages/logo-contrinex.webp";
+import logoGefran from "/src/assets/brand-pages/logo-gefran.webp";
+import logoMga from "/src/assets/brand-pages/logo-mga.webp";
+
+const { page, brandSlug } = Astro.props;
+
+const logos = {
+    smc: logoSmc,
+    contrinex: logoContrinex,
+    gefran: logoGefran,
+    mga: logoMga,
+};
+---
+
+<section class="bg-white py-8">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-5xl flex-col items-center gap-12 md:flex-row">
+            <Image src={logos[page.logo]} alt={`Logo ${page.title}`} class="w-64 max-w-full" />
+            <p class="text-lg leading-loose">{page.description}</p>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white py-8">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+        <p class="mx-auto max-w-5xl text-center text-2xl leading-tight md:text-4xl">{page.highlight}</p>
+    </div>
+</section>
+
+<section class="bg-white py-16">
+    <div class="mx-auto container px-4 md:px-6 lg:px-8">
+        <div class="flex flex-wrap justify-center gap-10">
+            {page.categories.map((category) => (
+                <a href={getCategoryPath(brandSlug, category)} class="category-link flex max-w-80 flex-col items-center justify-center text-center">
+                    <img src={category.image} class="mb-3 max-w-full" alt={category.title} loading="lazy" />
+                    <span class="font-bold">{category.title}</span>
+                </a>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .category-link {
+        color: #111827;
+        text-decoration: none;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .category-link:hover {
+        transform: translateY(-10px);
+    }
+</style>

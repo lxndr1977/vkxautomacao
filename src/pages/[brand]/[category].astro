@@ -1,0 +1,31 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CategoryProductPage from "../../components/CategoryProductPage.astro";
+import { getCategoryPages } from "../../data/brandPages.js";
+
+export function getStaticPaths() {
+    return getCategoryPages().map(({ brandSlug, brand, category }) => ({
+        params: {
+            brand: brandSlug,
+            category: category.slug,
+        },
+        props: {
+            brandSlug,
+            brand,
+            category,
+        },
+    }));
+}
+
+const { brandSlug, brand, category } = Astro.props;
+const title = `${category.title} - ${brand.title} | VKX Automação Industrial`;
+const canonical = `/${brandSlug}/${category.slug}/`;
+---
+
+<Layout title={title} description={category.description} canonical={canonical}>
+    <main>
+        <PageHero title={category.title} subtitle={brand.title} />
+        <CategoryProductPage brand={brand} category={category} />
+    </main>
+</Layout>

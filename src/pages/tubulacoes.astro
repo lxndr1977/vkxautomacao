@@ -1,0 +1,107 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import WhatsappButton from "../components/WhatsappButton.astro";
+import tubulacoesProducts from "../data/tubulacoes.js";
+
+const description = "Produtos para tubulações industriais com atendimento especializado da VKX Automação Industrial.";
+---
+
+<Layout title="Tubulações | VKX Automação Industrial" description={description} canonical="/tubulacoes">
+    <main>
+        <PageHero title="Tubulações" subtitle="Produtos para instalações industriais" />
+
+        <section class="bg-white py-14 md:py-20">
+            <div class="mx-auto max-w-[1140px] px-3">
+                <div class="mx-auto mb-12 max-w-3xl text-center">
+                    <h2 class="mb-3 text-3xl font-medium tracking-tight md:text-4xl">Produtos para tubulações industriais</h2>
+                    <p class="text-lg leading-relaxed">{description}</p>
+                </div>
+
+                <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {tubulacoesProducts.map((product) => (
+                        <article class="product-card flex h-full flex-col overflow-hidden rounded bg-white">
+                            <div class="product-image-container">
+                                {product.image && (
+                                    <img 
+                                        src={product.image} 
+                                        alt={product.title} 
+                                        class="product-image aspect-square"
+                                        loading="lazy"
+                                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                    />
+                                )}
+                                <div class={`product-placeholder ${product.image ? 'hidden' : ''}`} aria-hidden="true">
+                                    <span>{product.title.split(" ").slice(0, 2).join(" ")}</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-1 flex-col p-6">
+                                <h3 class="mb-3 text-xl font-bold text-secondary">{product.title}</h3>
+                                <p class="mb-6 flex-1 leading-relaxed">{product.description}</p>
+                                <WhatsappButton
+                                    classes="w-full"
+                                    message={`Olá, gostaria de saber mais sobre ${product.title} da VKX Automação Industrial.`}
+                                >
+                                    Falar com vendedor
+                                </WhatsappButton>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .product-card {
+        border: 1px solid #e7edf2;
+        box-shadow: 0 10px 24px rgba(10, 74, 126, 0.08);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(10, 74, 126, 0.12);
+    }
+
+    .product-image-container {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background-color: #f3f7fa;
+        border-bottom: 1px solid #e7edf2;
+    }
+
+    .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.06);
+    }
+
+    .product-placeholder {
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        background:
+            linear-gradient(135deg, rgba(10, 74, 126, 0.12), rgba(229, 122, 38, 0.16)),
+            repeating-linear-gradient(45deg, #f3f7fa 0 12px, #e7edf2 12px 24px);
+        color: #0a4a7e;
+        display: flex;
+        font-weight: 700;
+        justify-content: center;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .product-placeholder span {
+        background: rgba(255, 255, 255, 0.82);
+        border-radius: 4px;
+        padding: 0.5rem 0.75rem;
+    }
+</style>

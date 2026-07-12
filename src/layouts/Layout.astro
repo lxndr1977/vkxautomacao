@@ -1,0 +1,79 @@
+---
+import "../styles/style.css";
+import '@fontsource-variable/dm-sans';
+
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Seo from "../components/Seo.astro";
+import WhatsappButton from "../components/WhatsappButton.astro";
+
+interface Props {
+	title: string;
+	description?: string;
+	canonical?: string;
+	image?: { src: string; alt: string };
+	robots?: boolean;
+}
+
+const {
+	title,
+	description = "A VKX Automação Industrial oferece uma ampla gama de produtos e soluções de alta qualidade que atendem às necessidades específicas de cada segmento industrial.",
+	canonical = Astro.url.pathname,
+	image,
+	robots = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-br">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="author" content="VKX Automação Industrial" />
+
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<title>{title}</title>
+		
+		<!-- Google tag (gtag.js) -->
+		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-10868517467"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'AW-10868517467');
+		</script>
+
+		<Seo title={title} description={description} url={canonical} image={image} robots={robots} />
+	</head>
+	<body class="relative">
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPDJ5QJ3"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+
+		<Header/>
+		<slot />
+		<Footer />
+
+		<WhatsappButton classes="btn-whatsapp-fixed" />
+
+		<!-- Google Tag Manager -->
+		<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-NPDJ5QJ3');</script>
+		<!-- End Google Tag Manager -->
+	</body>
+	
+</html>
+
+<style>
+	body {
+		font-family: 'DM Sans Variable', sans-serif;
+	}
+</style>

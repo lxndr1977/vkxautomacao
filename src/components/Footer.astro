@@ -1,0 +1,135 @@
+---
+import WhatsappButton from '../components/WhatsappButton.astro';
+import Link from '../components/Link.astro';
+
+import { Icon } from "astro-icon/components";
+
+import businessData from "../data/business.js";  
+import socialData from "../data/social.js";  
+import addressData from "../data/address.js";  
+import contactData from "../data/contact.js";  
+
+const currentYear = new Date().getFullYear();
+
+
+import logo from '/src/assets/logo-vkx-automacao-industrial.png';
+import { Image } from 'astro:assets';
+---
+
+<footer>
+    <div class="w-full bg-secondary text-white footer-top">
+        <div class="mx-auto max-w-[1140px] px-3">
+            <div class="grid items-center justify-center gap-8 lg:gap-20 py-16 text-center lg:grid-cols-[1fr_auto] lg:text-left">
+                <div>
+                    <h2 class="text-4xl font-medium mb-2 tracking-tight">Solicite um orçamento</h2>
+                    <p class="mb-6 lg:mb-0 text-balance lg:text-lg">Entre em contato com a nossa equipe de vendas para saber mais informações. Estamos prontos para ajudá-lo a encontrar a solução ideal para o seu negócio.</p>
+                </div>
+                <div>
+                    <WhatsappButton size="lg">Falar com vendedor</WhatsappButton>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="w-full footer-main">
+        <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8 py-16">
+            <div class="flex flex-col justify-center gap-8 pt-6 md:flex-row md:justify-between">
+                <div class="mb-6 lg:mb-0">
+                    <h2 class="mb-3 text-xl font-medium tracking-tight">Conecte-se</h2>
+                    <p>Siga nas redes sociais</p>
+                    <ul class="m-0 list-none social-links mt-6">
+                        {
+                            socialData.map((social) => (
+                                <li>
+                                    <a href={social.url} target="_blank" aria-label={`Siga no ${social.name}`}>
+                                        <Icon name={social.icon} width={24} height={24} /> 
+                                    </a>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                </div>
+                <div class="mb-6 lg:mb-0">
+                    <h2 class="mb-3 text-xl font-medium tracking-tight">Onde estamos</h2>
+                    <ul class="m-0 list-none">
+                        <li class="mb-1">{addressData.streetAddress}</li>
+                        <li class="mb-1">{addressData.city}, {addressData.state}</li>
+                        <li class="mb-2">{addressData.zipCode}</li>
+                        <li><Link href={addressData.url} target="_blank">
+                                <span><Icon name="tabler:map-pin" width={20} height={20} class="mr-1"/> </span>
+                                <span>Ver no mapa</span>
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="mb-3 text-xl font-medium tracking-tight">Atendimento</h2>
+                    <ul class="m-0 list-none mb-2">
+                        {
+                            contactData.map((contact) => (
+                                <li class="py-1">
+                                    <Link href={contact.url} target="_blank" classes="contact-link">
+                                        <span><Icon name={contact.icon} width={28} height={28} class="mr-1"/> </span>{contact.text}</Link>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                    <div class="flex items-center">
+                        <Icon name="tabler:clock"width={18} height={18} class="mr-1 hidden text-primary md:inline-block"/><p class="">{businessData.openingHours}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mx-0 w-full py-4">
+        <div class="flex flex-col items-center justify-center text-center md:text-left footer-legal">
+            <Image src={logo} alt={businessData.name} class="mb-6 h-auto max-w-full md:mb-2 footer-logo"/>
+            {businessData.name}. CNPJ { businessData.id }. {currentYear} &copy; Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+
+<style>
+    footer {
+        background-color: #f2f2f2;
+        position: relative
+    }
+
+    .footer-logo {
+        max-width: 100px;
+    }
+
+    .footer-legal {
+        font-size: 13px;
+    }
+    .footer-main {
+        background-color: #e7edf2;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    .social-links {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+
+        li {
+            background-color: #e57a26;
+            padding: 8px;
+            border-radius: 100%;
+            
+            a {
+                fill: #fff !important;
+                color: #fff !important;
+            }
+        }
+    }
+
+    .contact-link {
+        font-size: 1.25rem !important;
+        font-weight: 600;
+    }
+</style>

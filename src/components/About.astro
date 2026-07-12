@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import businessData from "../data/business.js";  
+import img from "/public/images/interior-vkx-automacao-industrial.jpg";
+---
+<div class="w-full bg-light py-12 md:py-16 lg:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+        <div class="grid items-center justify-center gap-16 lg:grid-cols-2">
+            <div>
+                <Image src={img} alt=`Imagem de ${businessData.name}` width={900} height={600} class="h-auto max-w-full" />
+
+            </div>
+            <div>
+                <h2 class="mb-6 text-4xl font-medium tracking-tight">Nós somos referência no mercado de automação industrial</h2>
+                <p class="mb-0 lg:text-lg">
+                    Fundada em 2013, a VKX Automação Industrial destaca-se como uma líder no mercado de automação, com operações estratégicas na Serra Gaúcha e na região metropolitana de Porto Alegre. Focada em otimizar processos industriais para reduzir custos e aumentar a eficiência, a VKX é reconhecida por sua excelência em fornecer soluções inovadoras que atendem e superam as expectativas dos clientes. 
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    p {
+        line-height: 1.8;
+    }
+    img {
+        border-radius: 16px;
+    }
+</style>

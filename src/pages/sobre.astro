@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import About from "../components/About.astro";
+
+const description = "Fundada em 2013, a VKX Automação Industrial destaca-se como uma líder no mercado de automação, com operações estratégicas na Serra Gaúcha e na região metropolitana de Porto Alegre.";
+---
+
+<Layout title="Sobre | VKX Automação Industrial" description={description} canonical="/sobre">
+    <main>
+        <PageHero title="Sobre nós" />
+        <About />
+    </main>
+</Layout>
